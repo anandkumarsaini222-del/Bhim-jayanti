@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jay Bhim 2026 | Premium Greeting</title>
+    
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Khand:wght@700&family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --royal-blue: #002366;
+            --electric-blue: #0033ff;
+            --neon-blue: #00d4ff;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #000;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* 1. Background Image with Fade */
+        #bg-image {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0, 35, 102, 0.7), rgba(0, 0, 0, 0.9)), url('bhim1.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            filter: blur(5px);
+        }
+
+        /* Spinning Chakra Background */
+        .chakra-overlay {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90vh; height: 90vh;
+            opacity: 0.15;
+            z-index: -1;
+            animation: rotateChakra 30s linear infinite;
+        }
+
+        @keyframes rotateChakra {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Music Toggle Button */
+        .music-toggle {
+            position: fixed;
+            top: 20px; right: 20px;
+            z-index: 1000;
+            background: var(--electric-blue);
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; box-shadow: 0 0 15px var(--neon-blue);
+            border: 2px solid white;
+        }
+
+        /* 2. Content Layout */
+        .wrapper {
+            display: flex; flex-direction: column; align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* 3D Main Title */
+        .title-3d {
+            font-family: 'Khand', sans-serif;
+            font-size: clamp(2.5rem, 10vw, 4.5rem);
+            color: var(--neon-blue);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 1px 0 #0055ff, 0 2px 0 #0044ee, 0 3px 0 #0033dd, 
+                         0 4px 0 #0022cc, 0 10px 20px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+
+        /* Premium 3D Card */
+        .card-box {
+            perspective: 1000px;
+            width: 100%; max-width: 450px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 51, 255, 0.3);
+            transform-style: preserve-3d;
+        }
+
+        .main-img {
+            width: 100%; border-radius: 20px;
+            border: 4px solid var(--electric-blue);
+            box-shadow: 0 0 25px var(--electric-blue);
+            transform: translateZ(50px);
+            margin-bottom: 20px;
+        }
+
+        /* 3. 3D Countdown Style */
+        .countdown-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 10px; margin-top: 20px;
+            transform: translateZ(60px);
+        }
+
+        .cd-item {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px 5px; border-radius: 12px;
+            border-bottom: 3px solid var(--neon-blue);
+        }
+
+        .cd-item span {
+            display: block; font-size: 1.6rem; font-weight: 900;
+            color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .cd-item label { font-size: 0.7rem; color: #fff; text-transform: uppercase; }
+
+        /* 4. Personalization Area */
+        .input-card {
+            margin-top: 30px; width: 100%; max-width: 450px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px; border-radius: 25px;
+            border: 1px solid var(--electric-blue);
+        }
+
+        input[type="text"] {
+            width: 100%; padding: 15px; border-radius: 12px; border: none;
+            background: rgba(255, 255, 255, 0.1); color: #fff;
+            font-size: 1rem; margin-bottom: 15px; outline: none;
+            border-left: 5px solid var(--neon-blue);
+        }
+
+        .upload-btn {
+            display: block; width: 100%; padding: 12px;
+            background: var(--royal-blue); border-radius: 10px;
+            text-align: center; cursor: pointer; border: 1px solid var(--neon-blue);
+            margin-bottom: 20px; font-size: 0.9rem;
+        }
+
+        #user-img-preview {
+            width: 100px; height: 100px; border-radius: 50%;
+            object-fit: cover; border: 3px solid var(--neon-blue);
+            margin: 0 auto 15px; display: none;
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .whatsapp-share {
+            width: 100%; padding: 15px; border-radius: 50px;
+            background: #25d366; color: white; border: none;
+            font-size: 1.1rem; font-weight: bold; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
+            transition: 0.3s;
+        }
+
+        /* 5. Footer and Insta Popup */
+        .footer {
+            margin-top: 50px; text-align: center; padding-bottom: 30px;
+        }
+
+        .created-by {
+            font-size: 1.3rem; font-weight: 900; color: #fff;
+            text-shadow: 0 0 10px var(--neon-blue); letter-spacing: 3px;
+        }
+
+        .insta-popup {
+            position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff; color: #000; padding: 30px;
+            border-radius: 20px; width: 85%; max-width: 350px;
+            z-index: 2000; text-align: center;
+            display: none; box-shadow: 0 0 50px rgba(0, 51, 255, 0.5);
+        }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 1999; display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-image"></div>
+    <!-- Rotating Ashoka Chakra Background -->
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Ashoka_Chakra.svg" class="chakra-overlay" alt="chakra">
+
+    <!-- Music Control -->
+    <div class="music-toggle" onclick="toggleMusic()">
+        <i id="m-icon" class="fas fa-play"></i>
+    </div>
+    <audio id="bgMusic" loop><source src="bhim.mp3" type="audio/mpeg"></audio>
+
+    <div class="wrapper">
+        <h1 class="title-3d">भीम जयंती 2026</h1>
+        <p style="color: var(--neon-blue); margin-bottom: 20px; font-weight: 600;">नमो बुद्धाय - जय भीम</p>
+
+        <div class="card-box">
+            <div class="glass-card" id="tilt-card">
+                <img src="bhim2.jpg" class="main-img" alt="Ambedkar Ji">
+                
+                <h2 class="title-3d" style="font-size: 1.8rem;">बहुत-बहुत शुभकामनाएँ</h2>
+
+                <!-- 3D Countdown set to 2026 -->
+                <div class="countdown-grid">
+                    <div class="cd-item"><span id="days">00</span><label>Days</label></div>
+                    <div class="cd-item"><span id="hours">00</span><label>Hours</label></div>
+                    <div class="cd-item"><span id="mins">00</span><label>Mins</label></div>
+                    <div class="cd-item"><span id="secs">00</span><label>Secs</label></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Personalization Area -->
+        <div class="input-card">
+            <input type="text" id="userName" placeholder="यहाँ अपना नाम लिखें..." oninput="updateName()">
+            
+            <label for="imgInput" class="upload-btn">📁 अपनी फोटो लगाएं</label>
+            <input type="file" id="imgInput" hidden accept="image/*" onchange="previewImg(event)">
+
+            <img id="user-img-preview" src="">
+            <p id="live-name" style="text-align: center; color: var(--neon-blue); margin-bottom: 10px; font-weight: bold;"></p>
+
+            <button class="whatsapp-share" onclick="shareWhatsApp()">
+                <i class="fab fa-whatsapp"></i> WHATSAPP पर शेयर करें
+            </button>
+        </div>
+
+        <div class="footer">
+            <p style="font-size: 0.7rem; opacity: 0.6;">DESIGNED BY</p>
+            <p class="created-by">ANAND KUMAR</p>
+        </div>
+    </div>
+
+    <!-- Instagram Popup -->
+    <div class="overlay" id="overlay"></div>
+    <div class="insta-popup" id="instaModal">
+        <i class="fab fa-instagram" style="font-size: 3rem; color: #bc1888; margin-bottom: 15px;"></i>
+        <h3>Follow Anand Kumar</h3>
+        <p style="margin: 10px 0 20px; font-size: 0.9rem;">ऐसे ही और भी कमाल के डिज़ाइन्स के लिए मुझे इंस्टाग्राम पर फॉलो करें!</p>
+        <a href="https://instagram.com/dreamchaser.anand" target="_blank" style="display:block; padding:12px; background:linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color:#fff; text-decoration:none; border-radius:10px; font-weight:bold;">FOLLOW @dreamchaser.anand</a>
+        <button onclick="closeModal()" style="margin-top:15px; border:none; background:none; color:#666; cursor:pointer;">Close</button>
+    </div>
+
+    <!-- 3D Tilt Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+    <script>
+        // Initialize Tilt.js
+        VanillaTilt.init(document.querySelector("#tilt-card"), {
+            max: 15, speed: 400, glare: true, "max-glare": 0.2,
+        });
+
+        // Countdown Logic for 14 April 2026
+        const target = new Date("April 14, 2026 00:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = target - now;
+
+            if (diff > 0) {
+                document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("mins").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("secs").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+            }
+        }
+        setInterval(updateCountdown, 1000);
+
+        // Music Toggle
+        const audio = document.getElementById("bgMusic");
+        const icon = document.getElementById("m-icon");
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                icon.className = "fas fa-pause";
+            } else {
+                audio.pause();
+                icon.className = "fas fa-play";
+            }
+        }
+
+        // Photo Preview
+        function previewImg(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const out = document.getElementById('user-img-preview');
+                out.src = reader.result;
+                out.style.display = "block";
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        function updateName() {
+            const val = document.getElementById("userName").value;
+            document.getElementById("live-name").innerText = val ? "बधाई की ओर से: " + val : "";
+        }
+
+        // WhatsApp Share
+        function shareWhatsApp() {
+            const name = document.getElementById("userName").value || "मेरे";
+            const text = `*जय भीम!* 🙏\n\n*${name}* ने आपको *भीम जयंती 2026* की बहुत ही शानदार 3D शुभकामना भेजी है।\n\nयहाँ क्लिक करें और अपना नाम/फोटो लगाएं:\n${window.location.href}`;
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`);
+        }
+
+        // Instagram Popup
+        window.onload = function() {
+            setTimeout(() => {
+                document.getElementById("instaModal").style.display = "block";
+                document.getElementById("overlay").style.display = "block";
+            }, 5000);
+        }
+
+        function closeModal() {
+            document.getElementById("instaModal").style.display = "none";
+            document.getElementById("overlay").style.display = "none";
+        }
+    </script>
+</body>
+</html>
